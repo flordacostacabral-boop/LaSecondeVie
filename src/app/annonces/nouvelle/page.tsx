@@ -1,3 +1,5 @@
+import { writeFile } from "fs/promises";
+import path from "path";
 import { redirect } from "next/navigation";
 import { PrismaClient } from "@/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -15,9 +17,23 @@ async function createListing(formData: FormData) {
 "use server";
 
 const title = formData.get("title") as string;
-const description = formData.get("description") as string;
+const description = formData.get("price") as string;
 const price = Number(formData.get("price"));
-const imageUrl = formData.get("imageUrl") as string;
+const image = formData.get("image") as File;
+
+let imageUrl = "";
+
+if (image && image.size > 0) {
+const bytes = await image.arrayBuffer();
+const buffer = Buffer.from(bytes);
+
+const fileName = `${Date.now()}-${image.name}`;
+const filePath = path.join(process.cwd(), "public/uploads", fileName);
+
+await writeFile(filePath, buffer);
+
+imageUrl = `/uploads/${fileName}`;
+}
 await prisma.listing.create({
 data: {
 title,
@@ -63,9 +79,9 @@ className="w-full rounded-xl border p-3 text-black"
 required
 />
 <input
-name="imageUrl"
-type="text"
-placeholder="URL de la photo"
+name="image"
+type="file"
+accept="image/*"
 className="w-full rounded-xl border p-3 text-black"
 />
 <input
