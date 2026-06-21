@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PrismaClient } from "@/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
@@ -41,9 +42,12 @@ Marketplace suisse durable
 </p>
 </div>
 
-<button className="rounded-full bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow">
-Déposer une annonce
-</button>
+<Link
+href="/annonces/nouvelle"
+className ="rounded-full bg-emerald-600 px-5 py-2 text-whitw shadow"
+>
+    Déposer une annonce
+</Link>
 </nav>
 </header>
 
@@ -84,12 +88,12 @@ className="rounded-2xl bg-white p-5 text-left font-bold shadow-sm"
 
 <div className="grid gap-5 md:grid-cols-4">
 {listings.map((item) => (
-<article
+<Link
+href={`/annonces/${item.id}`}
 key={item.id}
-className="overflow-hidden rounded-3xl bg-white shadow-sm"
->
+className="overflow-hiden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+>  
 <div className="h-44 bg-gradient-to-br from-emerald-100 to-stone-200" />
-
 <div className="p-5">
 <h4 className="font-bold">{item.title}</h4>
 
@@ -101,7 +105,7 @@ CHF {item.price}
 Vendu par {item.user.name}
 </p>
 </div>
-</article>
+</Link>
 ))}
 </div>
 </section>
