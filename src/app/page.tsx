@@ -93,7 +93,15 @@ href={`/annonces/${item.id}`}
 key={item.id}
 className="overflow-hiden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
 >  
+{item.imageUrl ? (
+<img
+src={item.imageUrl}
+alt={item.title}
+className="h-44 w-full object-cover"
+/>
+) : (
 <div className="h-44 bg-gradient-to-br from-emerald-100 to-stone-200" />
+)}
 <div className="p-5">
 <h4 className="font-bold">{item.title}</h4>
 

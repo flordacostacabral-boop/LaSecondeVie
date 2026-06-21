@@ -17,12 +17,13 @@ async function createListing(formData: FormData) {
 const title = formData.get("title") as string;
 const description = formData.get("description") as string;
 const price = Number(formData.get("price"));
-
+const imageUrl = formData.get("imageUrl") as string;
 await prisma.listing.create({
 data: {
 title,
 description,
 price,
+imageUrl,
 userId: 1,
 },
 });
@@ -61,7 +62,12 @@ placeholder="Prix (CHF)"
 className="w-full rounded-xl border p-3 text-black"
 required
 />
-
+<input
+name="imageUrl"
+type="text"
+placeholder="URL de la photo"
+className="w-full rounded-xl border p-3 text-black"
+/>
 <input
 type="text"
 placeholder="Ville"
